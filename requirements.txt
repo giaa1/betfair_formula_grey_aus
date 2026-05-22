@@ -1,0 +1,11 @@
+betfairlightweight==2.23.2
+pandas==2.3.3
+pyarrow==21.0.0
+numpy==2.0.2
+scikit-learn==1.6.1
+lightgbm==4.6.0
+joblib==1.5.2
+tqdm==4.67.1
+matplotlib==3.9.2
+tenacity==9.1.2
+xgboost==3.2.0
