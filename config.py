@@ -9,7 +9,9 @@ Optional:
 
 from __future__ import annotations
 
+import calendar
 import os
+from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -22,6 +24,17 @@ BETFAIR_USERNAME = os.environ.get("BETFAIR_USERNAME", "")
 BETFAIR_PASSWORD = os.environ.get("BETFAIR_PASSWORD", "")
 BETFAIR_APP_KEY = os.environ.get("BETFAIR_APP_KEY", "")
 BETFAIR_CERT_PATH = os.environ.get("BETFAIR_CERT_PATH") or None
+
+
+def bf_market_time_ms(market_time: datetime) -> int:
+    """Epoch ms for Betfair marketTime / market_start_time.
+
+    betfairlightweight parses ISO timestamps as naive UTC. ``datetime.timestamp()``
+    on naive datetimes uses the host local zone, which breaks ttj on AU/EU laptops.
+    """
+    if market_time.tzinfo is not None:
+        return int(market_time.timestamp() * 1000)
+    return int(calendar.timegm(market_time.timetuple()) * 1000)
 
 
 def require_credentials() -> None:

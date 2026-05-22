@@ -49,7 +49,7 @@ from .config import (
     MAX_CONCURRENT_MARKETS, MAX_MARKET_SPREAD_TICKS, MAX_RISK_PER_MARKET,
     MIN_MARKET_VOL, MODELS_DIR, PAPER_TRADING, PREDICT_HORIZON_SEC,
     STREAM_TIMEOUT_S, STREAM_WATCHDOG_SILENCE_S, STRATEGY_REF, WALLET,
-    require_credentials,
+    bf_market_time_ms, require_credentials,
 )
 from .formula import Book, max_stake_under_wallet
 
@@ -119,7 +119,7 @@ class MarketState:
 def _update_state(state: MarketState, mb) -> None:
     md = mb.market_definition
     if md and md.market_time and state.jump_time_ms is None:
-        state.jump_time_ms = int(md.market_time.timestamp() * 1000)
+        state.jump_time_ms = bf_market_time_ms(md.market_time)
     if md and md.status == "CLOSED":
         state.closed = True
     state.market_matched = float(mb.total_matched or state.market_matched)

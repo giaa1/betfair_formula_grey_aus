@@ -48,7 +48,7 @@ from .config import (
     BETFAIR_APP_KEY, BETFAIR_PASSWORD, BETFAIR_USERNAME, COUNTRY_CODES, DATA_DIR,
     EVENT_TYPE_GREYHOUNDS, KEEPALIVE_INTERVAL_S, LADDER_DEPTH, LOGS_DIR,
     MARKET_TYPES, PARTIAL_FLUSH_INTERVAL_S, STREAM_TIMEOUT_S,
-    STREAM_WATCHDOG_SILENCE_S, require_credentials,
+    STREAM_WATCHDOG_SILENCE_S, bf_market_time_ms, require_credentials,
 )
 
 log = logging.getLogger("collector")
@@ -94,9 +94,8 @@ def _snap_row(mb) -> list[dict]:
     md = mb.market_definition
     if md is None or md.market_time is None:
         return []
-    jt = int(md.market_time.timestamp() * 1000)
+    jt = bf_market_time_ms(md.market_time)
     ttj_ms = jt - pt
-
     rows: list[dict] = []
     for r in mb.runners:
         if r.status != "ACTIVE":
