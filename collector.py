@@ -96,6 +96,7 @@ def _snap_row(mb) -> list[dict]:
         return []
     jt = int(md.market_time.timestamp() * 1000)
     ttj_ms = jt - pt
+
     rows: list[dict] = []
     for r in mb.runners:
         if r.status != "ACTIVE":
@@ -133,6 +134,9 @@ def _snap_row(mb) -> list[dict]:
 def _traded_cum(mb) -> list[dict]:
     """Cumulative traded volume per (runner, price); diff'd to deltas at flush."""
     pt = mb.publish_time_epoch
+    md = mb.market_definition
+    if md is None or md.market_time is None:
+        return []
     rows: list[dict] = []
     for r in mb.runners:
         if r.status != "ACTIVE" or not r.ex.traded_volume:
