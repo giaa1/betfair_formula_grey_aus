@@ -63,6 +63,8 @@ LOGS_DIR.mkdir(parents=True, exist_ok=True)
 # Change to backtest 30s/15s/5s/1s without touching model code.
 PREDICT_HORIZON_SEC = int(os.environ.get("BSP_HORIZON_SEC", "5"))
 
+FLOW_LOOKBACK_SEC = int(os.environ.get("BSP_FLOW_LOOKBACK_SEC", "60"))
+
 # ----- Trade gating -----
 MIN_MARKET_VOL = float(os.environ.get("BSP_MIN_MARKET_VOL", 1_000))
 MAX_MARKET_SPREAD_TICKS = 4
