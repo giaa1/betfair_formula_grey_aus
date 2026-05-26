@@ -15,8 +15,12 @@ from flow_features import attach_flow_features
 from formula import FEATURE_COLS, Book, book_only_bsp
 
 # --- defaults (override in notebook) ---
-R_CUTOFF_POS = 0.05 # lay
-R_CUTOFF_NEG = -0.02 # back
+#old: R_CUTOFF_POS = 0.1 # lay
+#old: R_CUTOFF_NEG = -0.01 # back
+
+R_CUTOFF_POS = 0.15 # lay
+R_CUTOFF_NEG = -0.15 # back
+
 EXPOSURE = 10.0
 COMM = COMMISSION
 MIN_STAKE = 0.05
